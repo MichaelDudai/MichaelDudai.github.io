@@ -7,6 +7,8 @@ order: 1
 
 **Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** final project, AI Solutions Development course (Dec 2026). Demo data only.
 
+![Landing page](/img/scheduling/landing.webp)
+
 ## The problem
 A manager at a mobile bar and events company built the weekly schedule by hand, collected availability from scattered WhatsApp messages, and sent workers a spreadsheet. Nothing checked for conflicts, so double bookings and missing staff were found after the schedule went out, and workers kept asking when they work.
 
@@ -18,6 +20,8 @@ Root cause (three "whys" deep): there was no single place where the manager and 
 - **Availability flow:** workers submit next week's availability from their phone; the manager opens and closes the window and approves or rejects change requests, seeing the impact on existing assignments.
 - **Publishing:** a summary window that blocks publishing while there is an open problem, plus "republish" after changes.
 - **"Merlin", a read-only AI assistant** for the manager: answers questions like "who can work Thursday evening?" based only on the data the app already computed. It suggests, the manager decides.
+
+![Manager dashboard: weekly metrics and the "before publishing" checklist (demo data)](/img/scheduling/dashboard.webp)
 
 ## Decisions worth noting
 - **Conflict detection is plain code, not AI.** The AI only explains and suggests, so it can't create a wrong schedule.
