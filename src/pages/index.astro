@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }));
+const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true })).sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99));
 ---
 <Base>
   <h1>Michael</h1>

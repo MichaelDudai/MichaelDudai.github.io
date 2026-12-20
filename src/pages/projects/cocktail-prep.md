@@ -1,0 +1,29 @@
+---
+layout: ../../layouts/Project.astro
+title: Batch cocktail prep tool
+summary: A phone-first checklist that turns "how many servings" into exact amounts per container, replacing a screenshot of an Excel sheet on the production floor.
+order: 2
+---
+
+**Role:** solo builder · **Stack:** Base44 (React / TanStack Start) + Claude Code · **Status:** live, invite-only (Dec 2026).
+
+## The problem
+For events, the team batches up to 5 cocktails and 350 to 500 servings at once. Amounts were calculated in Excel, someone took a screenshot, and the worker on the floor followed the photo. The photo didn't update, there was no way to mark what was already poured, and with several cocktails at once it was easy to skip an ingredient.
+
+**Success criterion:** a worker prepares a full event from the app, without a screenshot, without mental math, and always knows what's already poured.
+
+## What I built
+- **Cocktail catalog with a servings calculator.**
+- **Preparation screen in two steps:** "bring and prep" (totals per ingredient, with bottle counts) and "mix" (one card per container), with large checkboxes for wet hands.
+- **Checks are saved instantly** and shared between devices, so two workers see the same progress. A failed save is shown clearly instead of pretending it worked.
+- **Permissions enforced at the table level:** workers can't edit recipes; people who weren't invited see nothing.
+
+## Decisions worth noting
+- **The calculation engine is plain, tested code (26 unit tests), not AI.** Amounts are never rounded in a way that changes a recipe.
+- **A preparation stores a copy of the recipe**, so editing a recipe mid-shift doesn't change numbers someone already poured.
+- **Checks live in a separate table**, so workers can mark progress without write access to the preparation itself.
+- **Real recipes never leave the app.** Development used dummy recipes only; real ones were entered after management approval and the permission tests passed.
+
+## What I learned
+- "It's slow" needed measuring, not guessing: first load was 9s in the editor preview but 1.1s in the published app. The slowness was the preview, not the app.
+- Writing "what counts as failure even if it works" (wrong rounding, tiny text, checks that disappear) made the acceptance tests obvious.
