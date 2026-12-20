@@ -5,7 +5,9 @@ summary: Replaced a weekly spreadsheet-and-WhatsApp routine with one app where t
 order: 1
 ---
 
-**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** final project, AI Solutions Development course (Dec 2026). Demo data only.
+**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analyza (Dec 2026). Demoed to management; demo data only.
+
+**Context:** an events team of about 10 workers running 200 to 400 events a month. The manager estimated about 4 hours a day spent on manual scheduling.
 
 ![Landing page](/img/scheduling/landing.webp)
 
