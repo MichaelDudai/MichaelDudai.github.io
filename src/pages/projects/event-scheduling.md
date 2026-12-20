@@ -2,7 +2,12 @@
 layout: ../../layouts/Project.astro
 title: Shift scheduling for a mobile bar company
 summary: Replaced a weekly spreadsheet-and-WhatsApp routine with one app where the manager sees conflicts before publishing and each worker sees only their own shifts.
-order: 1
+order: 2
+eyebrow: "Scheduling system · Course project"
+challenge: "Manual scheduling, about 4 hours a day"
+approach: "Conflict detection before publishing, read-only AI helper"
+evidence: "Demoed to management"
+tags: [Base44, Row-level security, AI assistant]
 ---
 
 **Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analyza (Dec 2026). Demoed to management; demo data only.

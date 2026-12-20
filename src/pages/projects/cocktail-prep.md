@@ -2,7 +2,12 @@
 layout: ../../layouts/Project.astro
 title: Batch cocktail prep tool
 summary: A phone-first checklist that turns "how many servings" into exact amounts per container, replacing a screenshot of an Excel sheet on the production floor.
-order: 2
+order: 1
+eyebrow: "Operations tool · In daily use"
+challenge: "Batch amounts lived in an Excel screenshot"
+approach: "Phone-first prep checklist with tested calculations"
+evidence: "Used daily, saves 30+ minutes per prep"
+tags: [Base44, Claude Code, Tested logic]
 ---
 
 **Role:** solo builder · **Stack:** Base44 (React / TanStack Start) + Claude Code · **Status:** live, invite-only, in daily use (Dec 2026).
