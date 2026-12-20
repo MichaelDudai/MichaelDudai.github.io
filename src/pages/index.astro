@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }));
+---
+<Base>
+  <h1>Michael</h1>
+  <p class="muted">Psychology student building AI tools and automations. This site documents what I build and what I learn along the way.</p>
+  <h2>Projects</h2>
+  {projects.map((p) => (
+    <div class="card">
+      <a href={`${p.url}/`}><strong>{p.frontmatter.title}</strong></a>
+      <p class="muted">{p.frontmatter.summary}</p>
+    </div>
+  ))}
+</Base>

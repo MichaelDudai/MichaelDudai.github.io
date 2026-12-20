@@ -1,0 +1,29 @@
+---
+const { title = 'Michael | Portfolio' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <style>
+      :root { --fg:#1a1a1a; --muted:#666; --accent:#b4532a; --bg:#fbfaf7; }
+      body { font-family: system-ui, sans-serif; color:var(--fg); background:var(--bg); max-width:760px; margin:0 auto; padding:2rem 1.25rem; line-height:1.6; }
+      nav { display:flex; gap:1.25rem; margin-bottom:2.5rem; }
+      nav a { color:var(--fg); text-decoration:none; font-weight:600; }
+      nav a:hover, a { color:var(--accent); }
+      .muted { color:var(--muted); }
+      .card { border-top:1px solid #ddd; padding:1rem 0; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href={`${base}/`}>Projects</a>
+      <a href={`${base}/log/`}>Learning log</a>
+      <a href={`${base}/about/`}>About</a>
+    </nav>
+    <main><slot /></main>
+  </body>
+</html>
