@@ -16,7 +16,7 @@ Job alerts from several job boards arrive all day. Most are noise: senior roles,
 - **Agent 1, the daily run (07:45):** reads new alert emails, extracts the listings, removes duplicates, and scores each one on a fixed rubric: role direction (30), availability alongside my studies (20), realism of the requirements (20), learning (15), location (10), salary (5).
 - **Thresholds:** 70 and above gets a tailored CV (PDF and Word) and, if the listing has an email, a Gmail **draft**. 60 to 69 is listed for me to judge. Everything else is rejected with a reason.
 - **Daily report** in Drive: the bottom line, the numbers, why listings were rejected, a per-email decision table, and an "honest critique" section, for example when a 70 still clashes with my schedule.
-- **Agent 2, the cleaner:** an hour later it reads the report's decision table and labels and files every email in Gmail ("move forward", "not sure", "not relevant"), so the inbox matches the decisions.
+- **Agent 2, the cleaner:** later that morning it reads the report's decision table and labels and files every email in Gmail ("move forward", "not sure", "not relevant"), so the inbox matches the decisions.
 
 ## Decisions worth noting
 - **Nothing is ever sent.** The agent writes drafts; I review and send. Sending in my name is the one step that stays human.
