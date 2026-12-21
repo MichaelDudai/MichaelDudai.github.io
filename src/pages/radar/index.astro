@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/radar.json';
+
+const labels: Record<string, string> = {
+  agents: 'סוכנים', automation: 'אוטומציה', organization: 'הטמעה בארגונים',
+  tools: 'כלים', models: 'מודלים', research: 'מחקר', psychology: 'פסיכולוגיה',
+};
+const maturity: Record<string, string> = { production: 'זמין', preview: 'תצוגה מקדימה', research: 'מחקר' };
+const evidence: Record<string, string> = {
+  vendor_claim: 'טענת ספק', independent_test: 'בדיקה עצמאית',
+  peer_reviewed: 'עבר ביקורת עמיתים', unverified: 'לא מאומת',
+};
+const fmt = (d: string) => d ? d.split('-').reverse().slice(0, 2).map(Number).join('.') : '';
+const dayBefore = (d: string) => new Date(Date.parse(d) - 86400000).toISOString().slice(0, 10);
+---
+<Base title="AI Radar | Michael Dudai">
+  <div class="radar" dir="rtl" lang="he">
+    <p class="eyebrow">AI Radar</p>
+    <h1>על הגל</h1>
+    <p class="muted">מה השתנה השבוע בסוכנים, אוטומציה והטמעת AI, ומה זה אומר בפועל.
+      עודכן {fmt(data.updated_at.slice(0, 10))}.<strong class="stale" id="stale" data-updated={data.updated_at} hidden> העדכון ישן מ-8 ימים.</strong></p>
+
+    {data.editions.map((ed) => (
+      <section class="edition">
+        <h2>{fmt(ed.period_start)} עד {fmt(dayBefore(ed.period_end_exclusive))}</h2>
+        {ed.note && <p class="muted small">{ed.note}</p>}
+        <div class="grid">
+          {ed.items.map((it) => (
+            <article class="card">
+              <div class="meta">
+                <span class="tag">{labels[it.category] ?? it.category}</span>
+                <span class="muted small">{it.provider} · {fmt(it.date)}</span>
+              </div>
+              <h3>{it.title}</h3>
+              <p>{it.summary}</p>
+              <p class="why"><strong>למה זה משנה:</strong> {it.why}</p>
+              {it.for_me && <p class="forme"><strong>בשבילי:</strong> {it.for_me}</p>}
+              <p class="small muted">
+                {[maturity[it.maturity], evidence[it.evidence]].filter(Boolean).join(' · ')}
+                {it.limitations && <> · {it.limitations}</>}
+              </p>
+              <a class="small" href={it.url} target="_blank" rel="noopener noreferrer">למקור ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  const el = document.getElementById('stale');
+  if (el && Date.now() - Date.parse(el.dataset.updated || '') > 8 * 86400000) el.hidden = false;
+</script>
+
+<style>
+  .radar { font-family: Heebo, system-ui, sans-serif; }
+  .edition h2 { margin-top: 1.8em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .card h3 { font-family: Heebo, sans-serif; font-weight: 700; font-size: 1.12rem; }
+  .card p { margin: 0; font-size: .95rem; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .why { border-right: 3px solid var(--ochre); padding-right: .6rem; }
+  .forme { background: var(--accent-soft); border-radius: 8px; padding: .4rem .6rem; }
+  .small { font-size: .82rem; }
+  .stale { color: #B3261E; }
+  .card a { margin-top: auto; }
+</style>
