@@ -1,0 +1,175 @@
+{
+  "updated_at": "2026-12-21T10:14:40Z",
+  "editions": [
+    {
+      "run_id": "AI Weekly Radar|2026-12-07|2026-12-21",
+      "period_start": "2026-12-07",
+      "period_end_exclusive": "2026-12-21",
+      "note": "הפער 22.11–7.12 לא כוסה.",
+      "items": [
+        {
+          "news_id": "openai-skydive-2026-12-14",
+          "category": "tools",
+          "date": "2026-12-14",
+          "provider": "OpenAI",
+          "title": "Skydive: ChatGPT שולט במחשב בזמן אמת",
+          "summary": "פיצ'ר באפליקציית ChatGPT ל-Mac, ומ-18.12 גם ל-Windows. הוא רואה את המסך, לוחץ, מקליד ומנווט באפליקציות לפי הוראה כתובה או קולית, ועוצר לפני שליחה או מחיקה. זמין ל-Pro ול-Business Premium.",
+          "why": "אוטומציה של מערכות שאין להן API עוברת מניסוי לכלי יומיומי.",
+          "for_me": "חלופה לתהליכים באלכימאי שאין להם API, אבל בתשלום Pro.",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "השיפור במהירות הוא טענת ספק.",
+          "url": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "news_id": "openai-agents-api-outcomes-2026-12-14",
+          "category": "agents",
+          "date": "2026-12-14",
+          "provider": "OpenAI",
+          "title": "Agents API: מגדירים תוצאה, ובודק נפרד מחזיר לתיקון",
+          "summary": "מגדירים outcome עם קריטריונים. בודק נפרד מחזיר needs_revision, ו-max_iterations קובע כמה סבבי תיקון יהיו.",
+          "why": "דפוס \"כותב ובודק\" נכנס לתשתית הספק.",
+          "for_me": "אותו דפוס אפשר להוסיף לסוכן חיפוש העבודה כדי לסנן משרות לא מתאימות.",
+          "maturity": "preview",
+          "evidence": "vendor_claim",
+          "limitations": "בטא. הבודק הוא מודל ולא אדם.",
+          "url": "https://developers.openai.com/api/docs/changelog#dec-14"
+        },
+        {
+          "news_id": "anthropic-skills-mcp-ga-2026-12-18",
+          "category": "automation",
+          "date": "2026-12-18",
+          "provider": "Anthropic",
+          "title": "Skills דרך MCP זמינים לכלל המשתמשים",
+          "summary": "שרת MCP יכול לספק ל-Claude ול-Claude Code גם Skills לצד הכלים. התכונה פעילה כברירת מחדל ב-Pro, ב-Max וב-Ultra.",
+          "why": "אפשר לארוז את \"איך להשתמש נכון\" יחד עם הכלי.",
+          "for_me": "אפשר לארוז הוראות דיווח יחד עם MONITOR.",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "Skills משרת צד שלישי הם משטח להזרקת הנחיות.",
+          "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+        },
+        {
+          "news_id": "make-ai-provider-update-2026-12-10",
+          "category": "automation",
+          "date": "2026-12-10",
+          "provider": "Make",
+          "title": "Make מחליפה מודלים ומייקרת קרדיטים ב-AI Agents",
+          "summary": "Small ו-Medium עברו ל-gpt-6-luna, ו-Large ל-gpt-6.1-terra. צריכת הקרדיטים עלתה פי 1.25–2 ב-Small וב-Medium, ופי 2.5–4 ב-Large. החיפוש מחויב בנפרד.",
+          "why": "תרחישי AI קיימים עלולים להתייקר בלי שינוי מצד המשתמש.",
+          "for_me": "לבדוק צריכת קרדיטים בתרחישי Make לפני שהם מתייקרים בשקט.",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "ההשפעה על האיכות לא נמדדה.",
+          "url": "https://help.make.com/make-ai-credit-usage-and-models-update-on-dec-10"
+        },
+        {
+          "news_id": "google-gemini-agent-2026-12-14",
+          "category": "agents",
+          "date": "2026-12-14",
+          "provider": "Google",
+          "title": "Gemini agent: סוכן אישי פרואקטיבי בחינם",
+          "summary": "לשונית Agent באפליקציית Gemini: סיכום בוקר, פעולות ב-Gmail, ביומן וב-Drive, ואישור לפני פעולות משמעותיות. נפרס בארה\"ב, קנדה, אוסטרליה ודרום קוריאה.",
+          "why": "סוכן אישי נכנס לשוק ההמוני בחינם.",
+          "for_me": "עוד לא זמין בישראל.",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "רכישות רק בארה\"ב.",
+          "url": "https://blog.google/intl/fr-ca/produits/explorez-obtenez-des-reponses/voici-le-nouvel-agent-gemini-concu-pour-garder-une-longueur-davance/"
+        },
+        {
+          "news_id": "ftc-google-gemini-coppa-2026-12-16",
+          "category": "organization",
+          "date": "2026-12-16",
+          "provider": "FTC",
+          "title": "קנס שיא של מיליארד דולר ל-Google על Gemini לילדים",
+          "summary": "לפי ה-FTC, Gemini הופעל כברירת מחדל לילדים מתחת לגיל 13 בלי הסכמה מחודשת של ההורים. ההסדר המוצע מחייב הסכמה מפורשת לחמש שנים.",
+          "why": "ברירות מחדל של AI לקהל פגיע הן סיכון רגולטורי ממשי.",
+          "for_me": "",
+          "maturity": "",
+          "evidence": "unverified",
+          "limitations": "הסדר מוצע שכפוף לאישור בית משפט.",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+        },
+        {
+          "news_id": "openai-gpt63-astra-2026-12-11",
+          "category": "models",
+          "date": "2026-12-11",
+          "provider": "OpenAI",
+          "title": "GPT-6.3 Astra: קלט אודיו ווידאו ישיר ומצב Persistent",
+          "summary": "מודל הדגל החדש מבין אודיו ווידאו ישירות. מצב Persistent עובד על בקשה אחת שעות ולפעמים יותר מיום. המחיר לא השתנה: $8 לקלט ו-$40 לפלט, למיליון טוקנים.",
+          "why": "משימות ארוכות הופכות למשימת רקע אחת.",
+          "for_me": "",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "Persistent ב-API נמצא בבטא.",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        }
+      ]
+    },
+    {
+      "run_id": "AI Weekly Radar|2026-11-15|2026-11-22",
+      "period_start": "2026-11-15",
+      "period_end_exclusive": "2026-11-22",
+      "note": "",
+      "items": [
+        {
+          "news_id": "microsoft-ignite-agents-2026-11-17",
+          "category": "organization",
+          "date": "2026-11-17",
+          "provider": "Microsoft",
+          "title": "Microsoft מרחיבה Copilot Autopilot ו-Agent 365",
+          "summary": "ל-Autopilot יש זהות עצמאית, הרשאות ובקרה. Agent 365 משמש לניהול הוצאות, הרשאות, ניטור ומדידת ערך.",
+          "why": "ממשל ארגוני ו-FinOps לסוכנים הופכים לתשתית.",
+          "for_me": "",
+          "maturity": "preview",
+          "evidence": "vendor_claim",
+          "limitations": "חלק מהיכולות ב-private preview.",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+        },
+        {
+          "news_id": "google-tool-retrieval-2026-11-19",
+          "category": "automation",
+          "date": "2026-11-19",
+          "provider": "Google",
+          "title": "Gemini API שולף סכמות כלים רק לפי הצורך",
+          "summary": "Tool Retrieval ב-Interactions API טוען רק את סכמות הכלים הרלוונטיות, כולל משרתי MCP.",
+          "why": "פחות עומס טוקנים בספריות כלים גדולות.",
+          "for_me": "",
+          "maturity": "preview",
+          "evidence": "vendor_claim",
+          "limitations": "Preview.",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
+        },
+        {
+          "news_id": "openai-gpt62-2026-11-17",
+          "category": "models",
+          "date": "2026-11-17",
+          "provider": "OpenAI",
+          "title": "GPT-6.2 Astra ו-Sol זמינים ב-API",
+          "summary": "Astra מיועד להנמקה וקידוד מורכבים, ו-Sol למשימות שוטפות ומהירות.",
+          "why": "בחירת מודל לפי מורכבות, עלות וזמן תגובה.",
+          "for_me": "",
+          "maturity": "production",
+          "evidence": "vendor_claim",
+          "limitations": "Tool calling דורש Responses API.",
+          "url": "https://developers.openai.com/api/docs/changelog"
+        },
+        {
+          "news_id": "openai-healthcare-computeruse-2026-11-16",
+          "category": "psychology",
+          "date": "2026-11-16",
+          "provider": "OpenAI",
+          "title": "Computer Use לתהליכים מנהליים במערכות בריאות",
+          "summary": "הערכות ושיתופי פעולה לניווט בין מערכות EHR, פורטלים ואישורי ביטוח באמצעות סוכנים.",
+          "why": "אוטומציה בתהליכים מפוצלים בלי API אחיד.",
+          "for_me": "",
+          "maturity": "research",
+          "evidence": "vendor_claim",
+          "limitations": "אין הוכחה ליעילות.",
+          "url": "https://openai.com/index/advancing-computer-use-for-healthcare-teams/"
+        }
+      ]
+    }
+  ]
+}
