@@ -20,10 +20,18 @@ For events, the team batches up to 5 cocktails and 350 to 500 servings at once. 
 **Success criterion:** a worker prepares a full event from the app, without a screenshot, without mental math, and always knows what's already poured.
 
 ## What I built
+![Home screen: open preparations with servings per cocktail and live progress (dummy data)](/img/cocktails/home.webp)
+
 - **Cocktail catalog with a servings calculator.**
 - **Preparation screen in two steps:** "bring and prep" (totals per ingredient, with bottle counts) and "mix" (one card per container), with large checkboxes for wet hands.
 - **Checks are saved instantly** and shared between devices, so two workers see the same progress. A failed save is shown clearly instead of pretending it worked.
 - **Permissions enforced at the table level:** workers can't edit recipes; people who weren't invited see nothing.
+
+![Step 1, "bring and prep": total per ingredient across the whole event (dummy data)](/img/cocktails/prep-fetch.webp)
+
+![Step 2, "mix": one card per container with large checkboxes (dummy data)](/img/cocktails/prep-container.webp)
+
+*Screenshots show dummy cocktails, ingredients and amounts. Real recipes stay inside the app.*
 
 ## Decisions worth noting
 - **The calculation engine is plain, tested code (26 unit tests), not AI.** Amounts are never rounded in a way that changes a recipe.

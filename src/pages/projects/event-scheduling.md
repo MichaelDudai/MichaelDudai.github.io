@@ -6,11 +6,11 @@ order: 2
 eyebrow: "Scheduling system · Course project"
 challenge: "Manual scheduling, about 4 hours a day"
 approach: "Conflict detection before publishing, read-only AI helper"
-evidence: "Demoed to management"
+evidence: "Demoed to management; not adopted"
 tags: [Base44, Row-level security, AI assistant]
 ---
 
-**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analyza (Dec 2026). Demoed to management; demo data only.
+**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analyza (Dec 2026). Demoed to management; demo data only. Management did not move forward with it, so it is not in use.
 
 **Context:** an events team of about 10 workers running 200 to 400 events a month. The manager estimated about 4 hours a day spent on manual scheduling.
 
@@ -40,3 +40,4 @@ Root cause (three "whys" deep): there was no single place where the manager and 
 - Writing a PRD with personas, 5W1H and acceptance tests before building saved more time than any prompt trick.
 - Low-code is fast until you hit platform limits (single admin on the starter plan, cron limits). Document them early.
 - Validating the idea with real users matters: my interviews were informal and undocumented, which is the weakest part of this project.
+- A working demo is not adoption. The blockers were time, cost and an established hands-on routine, not features. I never secured a pilot with a start date and an owner. Next time I'd agree on a small pilot, and on who pays for it in time, before building.
