@@ -10,7 +10,7 @@ evidence: "Demoed to management; not adopted"
 tags: [Base44, Row-level security, AI assistant]
 ---
 
-**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analyza (Dec 2026). Demoed to management; demo data only. Management did not move forward with it, so it is not in use.
+**Role:** solo builder (product spec, data model, build, testing) · **Stack:** Base44 + Claude Code · **Status:** course project, Digital Solutions Development at Analiza (Dec 2026). Demoed to management; demo data only. Management did not move forward with it, so it is not in use.
 
 **Context:** an events team of about 10 workers running 200 to 400 events a month. The manager estimated about 4 hours a day spent on manual scheduling.
 
