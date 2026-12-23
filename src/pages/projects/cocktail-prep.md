@@ -6,13 +6,13 @@ order: 1
 eyebrow: "Operations tool · In daily use"
 challenge: "Batch amounts lived in an Excel screenshot"
 approach: "Phone-first prep checklist with tested calculations"
-evidence: "Used daily, saves 30+ minutes per prep"
+evidence: "Used daily, saves an estimated 30+ minutes per prep"
 tags: [Base44, Claude Code, Tested logic]
 ---
 
 **Role:** solo builder · **Stack:** Base44 (React / TanStack Start) + Claude Code · **Status:** live, invite-only, in daily use (Dec 2026).
 
-**Result:** used daily by the events team. It saves at least 30 minutes per preparation and removed the screenshot-and-mental-math step entirely.
+**Result:** used daily by the events team. It saves an estimated 30 minutes or more per preparation and removed the screenshot-and-mental-math step entirely.
 
 ## The problem
 For events, the team batches up to 5 cocktails and 350 to 500 servings at once. Amounts were calculated in Excel, someone took a screenshot, and the worker on the floor followed the photo. The photo didn't update, there was no way to mark what was already poured, and with several cocktails at once it was easy to skip an ingredient.
