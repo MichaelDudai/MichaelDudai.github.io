@@ -40,4 +40,4 @@ Root cause (three "whys" deep): there was no single place where the manager and 
 - Writing a PRD with personas, 5W1H and acceptance tests before building saved more time than any prompt trick.
 - Low-code is fast until you hit platform limits (single admin on the starter plan, cron limits). Document them early.
 - Validating the idea with real users matters: my interviews were informal and undocumented, which is the weakest part of this project.
-- A working demo is not adoption. The manager liked it but didn't change the routine, and I never secured a pilot with a start date and an owner. Next time I'd agree on a pilot before building.
+- A working demo is not adoption. The blockers were time, cost and an established hands-on routine, not features. I never secured a pilot with a start date and an owner. Next time I'd agree on a small pilot, and on who pays for it in time, before building.
