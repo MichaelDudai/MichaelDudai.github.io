@@ -18,8 +18,8 @@ tags: [Claude Code, Gmail, Scheduled tasks]
 Job alerts from several job boards arrive all day. Most are noise: senior roles, wrong field, wrong city. Reading them, judging each one and tailoring a CV for the few that fit took a real chunk of every morning, and it was easy to miss a good one.
 
 ## What I built
-- **Agent 1, the daily run (07:45):** reads new alert emails, extracts the listings, removes duplicates, and scores each one on a fixed rubric: role direction (30), availability alongside my studies (20), realism of the requirements (20), learning (15), location (10), salary (5).
-- **Thresholds:** 70 and above gets a tailored CV (PDF and Word) and, if the listing has an email, a Gmail **draft**. 60 to 69 is listed for me to judge. Everything else is rejected with a reason.
+- **Agent 1, the daily run (around 07:45):** reads new alert emails, extracts the listings, removes duplicates, and scores each one on a fixed rubric: role direction (30), availability alongside my studies (20), realism of the requirements (20), learning (15), location (10), salary (5).
+- **Thresholds:** the entry threshold is 60. A selected listing with an email address gets a tailored CV (PDF and Word) and a Gmail **draft**; one without an email gets a CV for manual application from 65. Everything else is rejected with a reason.
 - **Daily report** in Drive: the bottom line, the numbers, why listings were rejected, a per-email decision table, and an "honest critique" section, for example when a 70 still clashes with my schedule.
 - **Agent 2, the cleaner:** later that morning it reads the report's decision table and labels and files every email in Gmail ("move forward", "not sure", "not relevant"), so the inbox matches the decisions.
 
@@ -32,4 +32,4 @@ Job alerts from several job boards arrive all day. Most are noise: senior roles,
 ## What I learned
 - Most of the value was in the rubric and the rules, not the model. Writing "what score means apply" forced me to decide what I actually want.
 - The agent's critique turned out to be useful feedback on my alert setup: some alerts sent only senior roles and should be cut.
-- Weak spot: there is no monitoring yet. If a run fails quietly, I only notice when the report is missing. That's exactly why my next project is a workflow monitor.
+- Weak spot, now addressed: at first there was no monitoring, so a quiet failure only showed up as a missing report. Both agents now report each run to MONITOR, a monitoring app I built in Base44, so a missed or failed run is visible the same day.
