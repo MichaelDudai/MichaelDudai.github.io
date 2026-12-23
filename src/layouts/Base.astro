@@ -10,15 +10,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet" />
     <style is:global>
       :root {
-        --bg:#F7F3E8; --surface:#FFFDF7; --ink:#142D40; --muted:#4A5D6B;
-        --accent:#087E83; --accent-soft:#D5ECE8; --ochre:#DDA63A; --line:#142D4026;
+        --bg:#F4F0E6; --surface:#FBF8F1; --ink:#18332F; --muted:#4D5F59;
+        --accent:#086F73; --accent-soft:#DCE6D6; --ochre:#D9AE59; --line:#18332F26;
       }
       * { box-sizing:border-box; }
-      body { margin:0; background:var(--bg); color:var(--ink); font:400 18px/1.65 Heebo, system-ui, sans-serif; }
-      h1,h2,h3,.brand { font-family:'Space Grotesk', Heebo, sans-serif; line-height:1.15; letter-spacing:-0.01em; }
+      body { margin:0; background:var(--bg); color:var(--ink); font:400 18px/1.65 'DM Sans', Heebo, system-ui, sans-serif; }
+      h1,h2,h3,.brand { font-family:Fraunces, Georgia, Heebo, serif; line-height:1.15; letter-spacing:-0.01em; }
       h1 { font-size:clamp(2.1rem, 5vw, 3.2rem); margin:.3em 0; }
       h2 { font-size:clamp(1.6rem, 3.5vw, 2.1rem); margin:2.2em 0 .3em; }
       h3 { font-size:1.3rem; margin:.2em 0; }
@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       .btn:hover { transform:translateY(-1px); }
       nav.main .btn { padding:.35rem .8rem; }
       @media (max-width:560px) { header.site { flex-direction:column; align-items:flex-start; } nav.main { gap:.9rem; } }
-      .eyebrow { color:var(--ochre); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+      .eyebrow { color:#A7762A; font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
       .muted { color:var(--muted); }
       .logitem { border-top:2px solid var(--line); padding:.8rem 0; }
       .tag { display:inline-block; background:var(--accent-soft); color:var(--ink); border-radius:999px; padding:.1rem .65rem; font-size:.8rem; margin:.15rem .25rem .15rem 0; }
@@ -50,17 +50,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <body>
     <div class="wrap">
       <header class="site">
-        <a class="brand" href={`${base}/`}><span class="dot"></span>Michael Dudai</a>
+        <a class="brand" href={`${base}/`}>Michael Dudai</a>
         <nav class="main">
           <a href={`${base}/#projects`}>Projects</a>
           <a href={`${base}/log/`}>Learning log</a>
+          <a href={`${base}/radar/`}>Radar</a>
           <a href={`${base}/about/`}>About</a>
           <a class="btn" href="https://www.linkedin.com/in/michael-dudai-5971833ab">Get in touch</a>
         </nav>
       </header>
       <main><slot /></main>
       <footer class="site">
-        <span class="brand"><span class="dot"></span>Michael Dudai</span>
+        <span>© Michael Dudai</span>
         <span><a href="https://github.com/MichaelDudai">GitHub</a><a href="https://www.linkedin.com/in/michael-dudai-5971833ab">LinkedIn</a></span>
       </footer>
     </div>
