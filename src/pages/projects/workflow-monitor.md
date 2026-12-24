@@ -34,4 +34,4 @@ My job-search agents run every morning with nobody watching. When a run failed, 
 ## What I learned
 - The hardest bug wasn't code: it was two copies of a secret that looked identical. Clear, temporary diagnostics beat guessing.
 - Acceptance needs a definition up front. "Three consecutive days of self-reports, no manual entry" turned "it seems to work" into a yes or no.
-- Weak spot: the job-search run came out "partial" all three days, because a single unreachable job page triggered it. I decided on a stricter rule, still being rolled out to the agent: a run is partial only if at least 20% of listings could not be loaded. Below that it counts as success, and the gap stays visible as a note.
+- Weak spot: the job-search run came out "partial" all three days, because a single unreachable job page triggered it. I decided on a new threshold, still being rolled out to the agent: a run is partial only if at least 20% of listings could not be loaded. Below that it counts as success, and the gap stays visible as a note.
