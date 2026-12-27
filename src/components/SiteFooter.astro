@@ -1,0 +1,16 @@
+---
+import LinkButton from './LinkButton.astro';
+---
+<footer class="sitefoot">
+  <div><b>Michael Dudai</b><span>AI operations · Automation</span></div>
+  <nav aria-label="Profiles">
+    <LinkButton href="https://github.com/MichaelDudai" icon="github">GitHub</LinkButton>
+    <LinkButton href="https://www.linkedin.com/in/michael-dudai-5971833ab" icon="linkedin">LinkedIn</LinkButton>
+  </nav>
+</footer>
+<style>
+  .sitefoot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.2rem; border-top:2px solid #18332F26; padding:1.8rem 0 2.6rem; }
+  .sitefoot b { display:block; font-family:Fraunces, Georgia, serif; font-size:1.15rem; }
+  .sitefoot span { font-size:.9rem; color:#4D5F59; }
+  .sitefoot nav { display:flex; flex-wrap:wrap; gap:.8rem; }
+</style>
