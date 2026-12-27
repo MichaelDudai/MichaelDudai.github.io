@@ -16,7 +16,10 @@ tags: [Base44, Row-level security, AI assistant]
 
 **Context:** an events team of about 10 workers running 200 to 400 events a month. The manager estimated about 4 hours a day spent on manual scheduling.
 
-![Landing page](/img/scheduling/landing.webp)
+<figure>
+<img src="/img/scheduling/board.webp" width="1600" height="719" alt="Scheduling board for one day with four events: one ready, one missing a worker, and two marked as conflicts" />
+<figcaption>One day on the scheduling board. Green is ready, yellow is missing a worker, red is a conflict. The interface is in Hebrew; events and workers are invented.</figcaption>
+</figure>
 
 ## The problem
 A manager at a mobile bar and events company built the weekly schedule by hand, collected availability from scattered WhatsApp messages, and sent workers a spreadsheet. Nothing checked for conflicts, so double bookings and missing staff were found after the schedule went out, and workers kept asking when they work.
@@ -30,7 +33,18 @@ Root cause (three "whys" deep): there was no single place where the manager and 
 - **Publishing:** a summary window that blocks publishing while there is an open problem, plus "republish" after changes.
 - **"Merlin", a read-only AI assistant** for the manager: answers questions like "who can work Thursday evening?" based only on the data the app already computed. It suggests, the manager decides.
 
-![Manager dashboard: weekly metrics and the "before publishing" checklist (demo data)](/img/scheduling/dashboard.webp)
+<figure class="callouts">
+<img src="/img/scheduling/conflict.webp" width="720" height="1532" loading="lazy" alt="Event panel showing the day timeline, the assigned crew and a red double-booking warning" />
+<div>
+<h3>What the manager sees on a conflict</h3>
+<ol>
+<li><b>The day's timeline.</b> This event is dark green. The one it collides with is red.</li>
+<li><b>The assigned crew.</b> Each worker can be replaced or removed on the spot.</li>
+<li><b>The exact problem.</b> Worker D is booked for E002 and E003, and the times overlap once arrival and a 30-minute buffer are counted.</li>
+<li><b>Two ways out.</b> Replace the worker, or mark the conflict as settled.</li>
+</ol>
+</div>
+</figure>
 
 ## Decisions worth noting
 - **Conflict detection is plain code, not AI.** The AI only explains and suggests, so it can't create a wrong schedule.
