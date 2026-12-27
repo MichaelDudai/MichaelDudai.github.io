@@ -1,7 +1,10 @@
 ---
+import { existsSync } from 'node:fs';
 import SiteFooter from '../components/SiteFooter.astro';
 const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }))
   .sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99));
+// The CV button appears once the file is added to public/.
+const cv = existsSync('public/michael-dudai-cv.pdf') ? '/michael-dudai-cv.pdf' : null;
 const img = (n) => `/img/workshop/${n}.webp`;
 ---
 <!doctype html>
@@ -50,9 +53,10 @@ const img = (n) => `/img/workshop/${n}.webp`;
     .hero .wrap { position:relative; min-height:88svh; display:grid; grid-template-columns: 1fr 1.15fr; align-items:center; gap:1rem; }
     .copy { padding-top:4rem; }
     .eyebrow { color:#A7762A; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.78rem; }
-    .hero h1 { font-size:clamp(2.6rem, 6vw, 4.6rem); color:var(--ink); }
-    .hero .lead { font-size:clamp(1.1rem, 2vw, 1.35rem); max-width:26ch; margin:.8rem 0 1.6rem; }
+    .hero h1 { font-size:clamp(2.2rem, 4.4vw, 3.5rem); text-wrap:balance; color:var(--ink); }
+    .hero .lead { font-size:clamp(1.1rem, 2vw, 1.35rem); max-width:36ch; margin:1.1rem 0 1.6rem; }
     .btn { display:inline-block; padding:.7rem 1.2rem; border-radius:12px; font-weight:700; text-decoration:none; border:2px solid var(--ink); color:var(--ink); background:var(--paper); margin-right:.5rem; }
+    .copy .btn { margin-bottom:.6rem; }
     .btn.primary { background:var(--teal); border-color:var(--teal); color:#fff; }
     .scene { position:relative; aspect-ratio: 1 / .92; width:100%; }
     .scene img { position:absolute; display:block; height:auto; }
@@ -86,6 +90,9 @@ const img = (n) => `/img/workshop/${n}.webp`;
     .pcard .eyebrow { font-size:.72rem; }
     .pcard h3 { font-size:1.3rem; margin:.3rem 0 .5rem; }
     .pcard p { margin:.2rem 0; font-size:.95rem; color:var(--muted); }
+    .pcard .metric { display:flex; align-items:center; gap:.9rem; margin-top:.9rem; padding-top:.9rem; border-top:2px solid #18332F26; }
+    .pcard .metric b { flex:none; font-family:Fraunces, Georgia, serif; font-size:1.9rem; line-height:1; color:var(--teal); white-space:nowrap; }
+    .pcard .metric span { font-size:.9rem; line-height:1.35; color:var(--ink); }
     .pcard .more { display:block; margin-top:.8rem; color:var(--teal); font-weight:700; }
 
     @media (max-width: 860px) {
@@ -110,10 +117,10 @@ const img = (n) => `/img/workshop/${n}.webp`;
     <img class="vine" src={img('vine')} alt="" aria-hidden="true" />
     <div class="wrap">
       <div class="copy">
-        <p class="eyebrow">AI operations · Automation</p>
-        <h1>Michael Dudai</h1>
-        <p class="lead">I build AI automations that run on their own.</p>
-        <a class="btn primary" href="#projects">See projects</a><a class="btn" href="https://github.com/MichaelDudai">GitHub</a>
+        <p class="eyebrow">Michael Dudai · AI operations</p>
+        <h1>I map how a team works, then build the AI tools that fix it.</h1>
+        <p class="lead">Small, tested tools for real operations. An events team uses one every day, and others run each morning on their own.</p>
+        <a class="btn primary" href="#projects">See projects</a><a class="btn" href="https://github.com/MichaelDudai">GitHub</a>{cv && <a class="btn" href={cv}>Download CV</a>}
       </div>
       <div class="scene" aria-hidden="true">
         <img class="s-board" src={img('board')} alt="" />
@@ -152,7 +159,7 @@ const img = (n) => `/img/workshop/${n}.webp`;
           <p class="eyebrow">{p.frontmatter.eyebrow}</p>
           <h3>{p.frontmatter.title}</h3>
           <p>Problem: {p.frontmatter.challenge}</p>
-          <p>Evidence: {p.frontmatter.evidence}</p>
+          <div class="metric"><b>{p.frontmatter.metric}</b><span>{p.frontmatter.metricLabel}</span></div>
           <span class="more">View case study →</span>
         </a>
       ))}

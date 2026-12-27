@@ -4,6 +4,8 @@ title: MONITOR, a monitor for my scheduled AI agents
 summary: One dashboard replaces "I'll notice when the report is missing" for the agents that run on their own every day.
 order: 2
 short: MONITOR
+metric: "3 of 3"
+metricLabel: "acceptance days in which every run reported itself"
 thumb: monitor
 live: "https://ingenious-flow-watch-pro.base44.app/public"
 liveLabel: "Open the live public view"
