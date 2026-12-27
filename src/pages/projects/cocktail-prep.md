@@ -2,7 +2,8 @@
 layout: ../../layouts/Project.astro
 title: Batch cocktail prep tool
 summary: A phone-first checklist that turns "how many servings" into exact amounts per container, replacing a screenshot of an Excel sheet on the production floor.
-order: 1
+order: 3
+thumb: cocktails
 eyebrow: "Operations tool · In daily use"
 challenge: "Batch amounts lived in an Excel screenshot"
 approach: "Phone-first prep checklist with tested calculations"
