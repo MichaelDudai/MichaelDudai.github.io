@@ -4,6 +4,8 @@ title: Batch cocktail prep tool
 summary: A phone-first checklist that turns "how many servings" into exact amounts per container, replacing a screenshot of an Excel sheet on the production floor.
 order: 3
 short: Cocktail prep tool
+metric: "30+ min"
+metricLabel: "estimated saving on each preparation, in daily use"
 thumb: cocktails
 eyebrow: "Operations tool · In daily use"
 challenge: "Batch amounts lived in an Excel screenshot"
