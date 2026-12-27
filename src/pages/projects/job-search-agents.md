@@ -3,6 +3,7 @@ layout: ../../layouts/Project.astro
 title: Scheduled AI agents for my own job search
 summary: Two daily agents replace the morning routine of reading dozens of job alert emails, scoring each listing and tailoring a CV by hand.
 order: 1
+short: Job search agents
 thumb: agents
 eyebrow: "AI agents · Running daily"
 challenge: "Dozens of noisy job alerts every morning"

@@ -1,21 +1,30 @@
 ---
 import Base from './Base.astro';
+import LinkButton from '../components/LinkButton.astro';
 const { frontmatter } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true }))
+  .sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99));
+const next = all[(all.findIndex((p) => p.frontmatter.title === frontmatter.title) + 1) % all.length];
 ---
 <Base title={`${frontmatter.title} | Michael Dudai`}>
   <article class="prose">
-    <p><a href={`${base}/#projects`}>← All projects</a></p>
+    <p><LinkButton small href={`${base}/#projects`} icon="back">All projects</LinkButton></p>
     {frontmatter.eyebrow && <p class="eyebrow">{frontmatter.eyebrow}</p>}
     <h1>{frontmatter.title}</h1>
     <p class="muted">{frontmatter.summary}</p>
     <p>{(frontmatter.tags ?? []).map((t) => <span class="tag">{t}</span>)}</p>
     {frontmatter.live && <p><a class="btn primary" href={frontmatter.live} target="_blank" rel="noopener noreferrer">{frontmatter.liveLabel ?? 'Open the live app'} ↗</a></p>}
     <slot />
+    <nav class="pager" aria-label="Projects">
+      <LinkButton href={`${base}/#projects`} icon="back" label="Back to">All projects</LinkButton>
+      <LinkButton href={`${next.url}/`} icon="next" label="Next project" reverse>{next.frontmatter.short ?? next.frontmatter.title}</LinkButton>
+    </nav>
   </article>
 </Base>
 
 <style is:global>
+  .pager { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:3.5rem 0 1rem; }
   .prose figure { margin:1.6rem 0; }
   .prose figcaption { color:var(--muted); font-size:.88rem; margin-top:.7rem; }
 

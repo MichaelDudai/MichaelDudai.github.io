@@ -3,6 +3,7 @@ layout: ../../layouts/Project.astro
 title: Shift scheduling for a mobile bar company
 summary: Replaced a weekly spreadsheet-and-WhatsApp routine with one app where the manager sees conflicts before publishing and each worker sees only their own shifts.
 order: 4
+short: Shift scheduling
 thumb: scheduling
 eyebrow: "Scheduling system · Course project"
 challenge: "Manual scheduling, about 4 hours a day"

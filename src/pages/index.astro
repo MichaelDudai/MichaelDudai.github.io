@@ -1,4 +1,5 @@
 ---
+import SiteFooter from '../components/SiteFooter.astro';
 const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }))
   .sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99));
 const img = (n) => `/img/workshop/${n}.webp`;
@@ -28,6 +29,10 @@ const img = (n) => `/img/workshop/${n}.webp`;
     header.site nav { display:flex; gap:1.2rem; flex-wrap:wrap; }
     @media (max-width:640px) { header.site { position:relative; background:#FBF1DC; } .hero .wrap { padding-top:1.5rem !important; } .vine { top:0 !important; } header.site .wrap { flex-direction:column; align-items:flex-start; gap:.3rem; } header.site nav { gap:.4rem 1rem; } header.site nav a { font-size:.88rem; } }
     header.site nav a { color:var(--ink); text-decoration:none; font-weight:500; font-size:.95rem; }
+
+    header.site nav { align-items:center; }
+    header.site nav a.cta { border:2px solid var(--ink); border-radius:10px; padding:.35rem .8rem; background:var(--paper); font-weight:700; }
+    header.site nav a:hover { color:var(--teal); }
 
     /* Hero */
     .hero { position:relative; min-height:88svh; overflow:hidden; isolation:isolate;
@@ -86,7 +91,7 @@ const img = (n) => `/img/workshop/${n}.webp`;
     @media (max-width: 860px) {
       .hero .wrap { grid-template-columns:1fr; padding-top:4.5rem; }
       .copy { padding-top:0; }
-      .vine { width:34vw; top:3.8rem; opacity:.9; }
+      .vine { width:26vw; top:3.8rem; opacity:.9; }
       .build { grid-template-columns:1fr; padding-top:3.5rem; }
       .crane-art { max-width:240px; }
       .grid { grid-template-columns:1fr; }
@@ -98,7 +103,7 @@ const img = (n) => `/img/workshop/${n}.webp`;
   </style>
 </head>
 <body>
-  <header class="site"><div class="wrap"><b>Michael Dudai</b><nav><a href="#projects">Projects</a><a href="/log/">Learning log</a><a href="/radar/">Radar</a><a href="/about/">About</a><a href="https://www.linkedin.com/in/michael-dudai-5971833ab">LinkedIn</a></nav></div></header>
+  <header class="site"><div class="wrap"><b>Michael Dudai</b><nav><a href="#projects">Projects</a><a href="/log/">Learning log</a><a href="/radar/">Radar</a><a href="/about/">About</a><a class="cta" href="https://www.linkedin.com/in/michael-dudai-5971833ab">Get in touch</a></nav></div></header>
 
   <section class="hero">
     <div class="light" aria-hidden="true"></div>
@@ -154,6 +159,6 @@ const img = (n) => `/img/workshop/${n}.webp`;
     </div>
   </section>
 
-  <footer class="wrap" style="padding:2rem 1.25rem 3rem; color:var(--muted); font-size:.9rem; display:flex; gap:1.2rem;"><span>© Michael Dudai</span><a href="https://github.com/MichaelDudai">GitHub</a><a href="https://www.linkedin.com/in/michael-dudai-5971833ab">LinkedIn</a></footer>
+  <div class="wrap" style="margin-top:4rem"><SiteFooter /></div>
 </body>
 </html>
