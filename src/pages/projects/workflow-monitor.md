@@ -37,6 +37,11 @@ My job-search agents run every morning with nobody watching. When a run failed, 
 <figcaption>How a run becomes a status. An agent that dies can't report, so silence is a status too.</figcaption>
 </figure>
 
+<figure>
+<a href="https://ingenious-flow-watch-pro.base44.app/public"><img src="/img/monitor/public-view.webp" width="1600" height="779" loading="lazy" alt="MONITOR public view: the job search agent with one missing day, three partial days and three successes, next to the cleanup agent with seven successes" /></a>
+<figcaption>The public view on 27 December 2026. Each square is one scheduled run. The brown "partial" days are the acceptance test, before I changed the threshold.</figcaption>
+</figure>
+
 - **One reporting endpoint** for every agent, idempotent by run ID, so a retry is safe.
 - **Missing runs are a status of their own.** Each workflow has a schedule (days of the week, or a day of the month) and a deadline.
 - **An automation card for each workflow:** what it does, its inputs and outputs, and the estimated time saved, each field marked public or private.
