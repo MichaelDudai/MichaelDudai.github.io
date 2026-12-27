@@ -10,6 +10,45 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <h1>{frontmatter.title}</h1>
     <p class="muted">{frontmatter.summary}</p>
     <p>{(frontmatter.tags ?? []).map((t) => <span class="tag">{t}</span>)}</p>
+    {frontmatter.live && <p><a class="btn primary" href={frontmatter.live} target="_blank" rel="noopener noreferrer">{frontmatter.liveLabel ?? 'Open the live app'} ↗</a></p>}
     <slot />
   </article>
 </Base>
+
+<style is:global>
+  .prose figure { margin:1.6rem 0; }
+  .prose figcaption { color:var(--muted); font-size:.88rem; margin-top:.7rem; }
+
+  /* Workflow diagram: one ordered list, so it reads in order without CSS */
+  .flow ol { list-style:none; margin:0; padding:0; }
+  .flow li + li { position:relative; padding-top:30px; }
+  .flow li + li::before { content:""; position:absolute; top:4px; left:50%; height:16px; border-left:2px solid var(--accent); }
+  .flow li + li::after { content:""; position:absolute; top:13px; left:calc(50% - 4px); width:8px; height:8px; border:solid var(--accent); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .flow .node { background:var(--surface); border:2px solid var(--ink); border-radius:12px; padding:.7rem 1rem; text-align:center; line-height:1.4; }
+  .flow .node > * { display:block; }
+  .flow .node small { color:#80571A; font-weight:700; font-size:.8rem; }
+  .flow .node span { color:var(--muted); font-size:.88rem; }
+  .flow .split { display:grid; grid-template-columns:repeat(3, 1fr); gap:.7rem; }
+  .flow .split.two { grid-template-columns:repeat(2, 1fr); }
+  .flow .quiet { background:none; border-style:dashed; }
+  .flow .human { background:#F3DFB4; }
+  .flow .dot { display:inline-block; width:.7em; height:.7em; border-radius:3px; margin:0 .3em 0 .5em; }
+  .dot.ok { background:var(--accent); } .dot.part { background:var(--ochre); } .dot.fail { background:#B3452E; }
+  .flow .dot.miss { border:2px solid var(--muted); }
+
+  .report .sheet { background:var(--surface); border:2px solid var(--ink); border-radius:12px; padding:1rem 1.2rem; font-size:.95rem; line-height:1.4; }
+  .report .sheet-title { display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap; margin:0 0 .6rem; }
+  .report .sample { background:#F3DFB4; border-radius:6px; padding:.1rem .5rem; font-size:.8rem; font-weight:700; }
+  .report table { width:100%; border-collapse:collapse; }
+  .report th { text-align:left; font-size:.8rem; color:var(--muted); }
+  .report th, .report td { padding:.5rem .6rem .5rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  .report td span { display:block; color:var(--muted); font-size:.85rem; }
+  .report .num { font-weight:700; font-size:1.15rem; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .report .num.low { color:var(--muted); }
+  .report .critique { margin:.8rem 0 0; }
+
+  @media (max-width:560px) {
+    .flow .split, .flow .split.two { grid-template-columns:1fr; }
+    .report .sheet { padding:.8rem .9rem; }
+  }
+</style>

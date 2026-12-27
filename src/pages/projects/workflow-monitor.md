@@ -2,7 +2,10 @@
 layout: ../../layouts/Project.astro
 title: MONITOR, a monitor for my scheduled AI agents
 summary: One dashboard replaces "I'll notice when the report is missing" for the agents that run on their own every day.
-order: 4
+order: 2
+thumb: monitor
+live: "https://ingenious-flow-watch-pro.base44.app/public"
+liveLabel: "Open the live public view"
 eyebrow: "Monitoring · Running daily"
 challenge: "Scheduled agents can fail without anyone noticing"
 approach: "Each agent reports its own run to one webhook"
@@ -20,8 +23,22 @@ My job-search agents run every morning with nobody watching. When a run failed, 
 **Success criterion:** every scheduled run either reports itself or shows up as missing by its deadline, without me checking anything by hand.
 
 ## What I built
-- **One reporting endpoint.** At the end of each run, an agent sends one short report: which workflow, when it ran, status (success, partial or failed), items in and out, and an optional reason. Reports are idempotent by run ID, so a retry updates the run instead of duplicating it.
-- **Missing runs are a status of their own.** Each workflow has a schedule (days of the week, or a day of the month) and a deadline. A scheduled day with no report by its deadline counts as missing.
+<figure class="flow">
+<ol>
+<li><div class="node"><b>Scheduled agents</b><span>Job search and cleaner every day, AI radar every week</span></div></li>
+<li><div class="node"><small>Last step of every run</small><b>Send one short report</b><span>Workflow, run ID, status, items in and out, optional reason</span></div></li>
+<li><div class="node"><small>Network proxy</small><b>Swap the placeholder for the real token</b><span>The agent never sees the secret</span></div></li>
+<li><div class="node"><small>MONITOR</small><b>Compare reports with each schedule</b><span>The same run ID updates the run, never duplicates it</span></div></li>
+<li><div class="split two">
+<div class="node"><small>Report arrived</small><b><i class="dot ok"></i>Success <i class="dot part"></i>Partial <i class="dot fail"></i>Failed</b></div>
+<div class="node quiet"><small>No report by the deadline</small><b><i class="dot miss"></i>Missing</b><span>The silent failure, now visible</span></div>
+</div></li>
+</ol>
+<figcaption>How a run becomes a status. An agent that dies can't report, so silence is a status too.</figcaption>
+</figure>
+
+- **One reporting endpoint** for every agent, idempotent by run ID, so a retry is safe.
+- **Missing runs are a status of their own.** Each workflow has a schedule (days of the week, or a day of the month) and a deadline.
 - **An automation card for each workflow:** what it does, its inputs and outputs, and the estimated time saved, each field marked public or private.
 - **A public view** for this portfolio, with only the safe fields: no emails, personal details, error text or links to reports.
 
